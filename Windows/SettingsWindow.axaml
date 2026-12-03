@@ -1,0 +1,83 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FileNotifier.Windows.SettingsWindow"
+        Icon="avares://FileNotifier/Assets/logo.png"
+        Title="Settings — FileNotifier"
+        Width="520"
+        Height="300"
+        MinWidth="400"
+        MinHeight="260"
+        WindowStartupLocation="CenterOwner"
+        Background="#10131A">
+
+    <Window.Styles>
+        <StyleInclude Source="avares://FileNotifier/Styles/MainWindowStyles.axaml"/>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*"
+          Margin="24">
+
+        <StackPanel Spacing="5"
+                    Margin="0,0,0,20">
+            <TextBlock Text="Settings"
+                       FontSize="22"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="Application behavior and notifications"
+                       FontSize="12"
+                       Foreground="#939BAA"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1"
+                    Spacing="12">
+
+            <Border Background="#1B1F29"
+                    BorderBrush="#303644"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="16">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Run in background"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="Hide to tray when the window is closed"
+                                   FontSize="12"
+                                   Foreground="#939BAA"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <ToggleSwitch x:Name="BackgroundToggle"
+                                  Grid.Column="1"
+                                  Margin="12,0,0,0"
+                                  VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Background="#1B1F29"
+                    BorderBrush="#303644"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="16">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Disable notifications"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="File checks and logs will continue"
+                                   FontSize="12"
+                                   Foreground="#939BAA"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <ToggleSwitch x:Name="DisableNotificationsToggle"
+                                  Grid.Column="1"
+                                  Margin="12,0,0,0"
+                                  VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>

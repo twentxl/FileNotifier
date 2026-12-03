@@ -1,0 +1,83 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style Selector="TextBlock">
+        <Setter Property="Foreground" Value="#E8EAF0"/>
+    </Style>
+
+    <Style Selector="Button">
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="#7C6AF7"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Button.secondary">
+        <Setter Property="Background" Value="#292E3B"/>
+        <Setter Property="Foreground" Value="#E8EAF0"/>
+    </Style>
+
+    <Style Selector="Button.delete">
+        <Setter Property="Background" Value="#30252D"/>
+        <Setter Property="Foreground" Value="#F39AA8"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <!-- Window control buttons -->
+    <Style Selector="Button.window-button">
+        <Setter Property="Width" Value="44"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#A4ABBA"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="FontSize" Value="16"/>
+    </Style>
+
+    <Style Selector="Button.window-button:pointerover">
+        <Setter Property="Background" Value="#292E3B"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Button.window-close:pointerover">
+        <Setter Property="Background" Value="#D75A68"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="ListBoxItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="0,0,0,8"/>
+    </Style>
+
+    <Style Selector="TextBox.logs">
+        <Setter Property="Background" Value="#10131A"/>
+        <Setter Property="Foreground" Value="#C8CDDA"/>
+        <Setter Property="BorderBrush" Value="#303644"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="10"/>
+        <Setter Property="FontFamily" Value="monospace"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <Style Selector="ContextMenu.item-menu">
+        <Setter Property="Background" Value="#1B1F29"/>
+        <Setter Property="BorderBrush" Value="#303644"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="6"/>
+    </Style>
+
+    <Style Selector="MenuItem.item-menu-action">
+        <Setter Property="Foreground" Value="#E8EAF0"/>
+        <Setter Property="Padding" Value="14,10"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+</Styles>

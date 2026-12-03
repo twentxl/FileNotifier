@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FileNotifier.Windows.LogsWindow"
+        Icon="avares://FileNotifier/Assets/logo.png"
+        Title="Logs — FileNotifier"
+        Width="700"
+        Height="450"
+        MinWidth="400"
+        MinHeight="250"
+        WindowStartupLocation="CenterOwner"
+        Background="#10131A">
+
+    <Window.Styles>
+        <StyleInclude Source="avares://FileNotifier/Styles/MainWindowStyles.axaml"/>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="24">
+        <StackPanel Spacing="5"
+                    Margin="0,0,0,16">
+            <TextBlock Text="Logs"
+                    FontSize="22"
+                    FontWeight="Bold"/>
+
+            <TextBlock Text="Text can be selected and copied"
+                    FontSize="12"
+                    Foreground="#939BAA"/>
+        </StackPanel>
+
+        <TextBox x:Name="LogsTextBox"
+                Grid.Row="1"
+                Classes="logs"
+                IsReadOnly="True"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+
+        <Button Grid.Row="2"
+                Classes="delete"
+                Content="Clear logs"
+                HorizontalAlignment="Right"
+                Margin="0,16,0,0"
+                Click="ClearLogs_Click"/>
+    </Grid>
+</Window>

@@ -1,0 +1,25 @@
+# Build and publish output
+bin/
+obj/
+publish/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# VS Code — local settings
+.vscode/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*~
+
+# User data
+*.userprefs

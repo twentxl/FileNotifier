@@ -1,0 +1,247 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FileNotifier.MainWindow"
+        x:CompileBindings="False"
+        Icon="avares://FileNotifier/Assets/logo.png"
+        Title="FileNotifier"
+        Width="860"
+        Height="600"
+        MinWidth="650"
+        MinHeight="450"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        Background="#10131A">
+
+    <Window.Styles>
+        <StyleInclude Source="avares://FileNotifier/Styles/MainWindowStyles.axaml"/>
+    </Window.Styles>
+
+    <Border BorderBrush="#303644"
+            BorderThickness="1">
+
+        <Grid RowDefinitions="Auto,*">
+
+            <Border Grid.Row="0"
+                    Background="#191D27"
+                    BorderBrush="#303644"
+                    BorderThickness="0,0,0,1">
+
+                <Grid ColumnDefinitions="*,Auto"
+                      Height="40">
+
+                    <Border Grid.Column="0"
+                            Background="Transparent"
+                            PointerPressed="TitleBar_PointerPressed">
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="10"
+                                    Margin="16,0,0,0"
+                                    VerticalAlignment="Center">
+
+                            <Image Source="avares://FileNotifier/Assets/logo.png"
+                                    Width="20"
+                                    Height="20"/>
+                            <TextBlock Text="FileNotifier"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Foreground="#C8CDDA"
+                                    VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal">
+                        <Button Classes="window-button"
+                                Content="—"
+                                ToolTip.Tip="Minimize"
+                                Click="Minimize_Click"/>
+
+                        <Button Classes="window-button"
+                                Content="□"
+                                ToolTip.Tip="Maximize or restore"
+                                Click="Maximize_Click"/>
+
+                        <Button Classes="window-button window-close"
+                                Content="×"
+                                ToolTip.Tip="Close"
+                                Click="Close_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1"
+                  RowDefinitions="Auto,Auto,*,Auto"
+                  Margin="32">
+
+                <Grid Grid.Row="0"
+                      Margin="0,0,0,28">
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="FileNotifier"
+                                   FontSize="26"
+                                   FontWeight="Bold"/>
+
+                        <TextBlock Text="Monitor changes to important files and folders"
+                                   FontSize="13"
+                                   Foreground="#939BAA"/>
+                    </StackPanel>
+                </Grid>
+
+                <Border Grid.Row="1"
+                        Background="#1B1F29"
+                        BorderBrush="#303644"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,0,0,24">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Notifications"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock Text="Enable notifications for detected changes"
+                                       FontSize="12"
+                                       Foreground="#939BAA"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <ToggleSwitch x:Name="NotificationsToggle"
+                                      Grid.Column="1"
+                                      Margin="16,0,0,0"
+                                      VerticalAlignment="Center"
+                                      IsChecked="False"
+                                      IsCheckedChanged="NotificationsToggle_Changed"/>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="2"
+                      RowDefinitions="Auto,*">
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          Margin="0,0,0,14">
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Watched items"
+                                       FontSize="17"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock x:Name="ItemsCountText"
+                                       Text="Added: 0"
+                                       FontSize="12"
+                                       Foreground="#939BAA"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Spacing="8"
+                                    VerticalAlignment="Center">
+                            <Button Classes="secondary"
+                                    Content="+ File"
+                                    Click="AddFiles_Click"/>
+
+                            <Button Classes="primary"
+                                    Content="+ Folder"
+                                    Click="AddFolder_Click"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Grid.Row="1"
+                            Background="#1B1F29"
+                            BorderBrush="#303644"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="12">
+
+                        <Grid>
+                            <ListBox x:Name="ItemsList"
+                                     Background="Transparent"
+                                     BorderThickness="0">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#242935"
+                                                CornerRadius="8"
+                                                Padding="14">
+
+                                            <Border.ContextMenu>
+                                                <ContextMenu Classes="item-menu">
+                                                    <MenuItem Classes="item-menu-action"
+                                                            Header="Show in folder"
+                                                            Tag="{Binding}"
+                                                            Click="OpenLocation_Click"/>
+                                                </ContextMenu>
+                                            </Border.ContextMenu>
+
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <StackPanel Spacing="4">
+                                                    <TextBlock Text="{Binding DisplayName}"
+                                                               FontWeight="SemiBold"
+                                                               TextTrimming="CharacterEllipsis"/>
+
+                                                    <TextBlock Text="{Binding Path}"
+                                                               FontSize="12"
+                                                               Foreground="#939BAA"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+
+                                                <Button Grid.Column="1"
+                                                        Classes="delete"
+                                                        Content="Remove"
+                                                        Tag="{Binding}"
+                                                        Click="RemoveItem_Click"
+                                                        Margin="12,0,0,0"
+                                                        VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <StackPanel x:Name="EmptyState"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Spacing="8">
+                                <TextBlock Text="Nothing added yet"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"/>
+
+                                <TextBlock Text="Select a file or folder to get started"
+                                           FontSize="12"
+                                           Foreground="#939BAA"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="3"
+                    ColumnDefinitions="*,Auto,Auto,Auto"
+                    ColumnSpacing="8"
+                    Margin="0,18,0,0">
+
+                        <TextBlock Text="FileNotifier · File monitoring"
+                            FontSize="11"
+                            Foreground="#707887"
+                            VerticalAlignment="Center"/>
+
+                        <Button Grid.Column="1"
+                            Classes="delete"
+                            Content="Remove all"
+                            Click="RemoveAll_Click"/>
+
+                        <Button Grid.Column="2"
+                            Classes="secondary"
+                            Content="Logs"
+                            Click="LogsButton_Click"/>
+
+                        <Button Grid.Column="3"
+                            Classes="secondary"
+                            Content="Settings"
+                            Click="SettingsButton_Click"/>
+                </Grid>
+                
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
